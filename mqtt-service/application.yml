@@ -1,0 +1,32 @@
+# ============================================================
+# application.yml — MQTT Service Configuration
+# RFID-Based Bus and Train Pass System
+# ============================================================
+
+mqtt:
+  # MQTT broker credentials (leave empty for public brokers)
+  username:
+  password:
+
+  # Broker address — using public Mosquitto test broker
+  # For production: replace with your own broker (e.g., tcp://your-server.com:1883)
+  host-url: tcp://test.mosquitto.org:1883
+
+  # Unique client ID — must be different for every connected client
+  # Change this if running multiple instances
+  clientID: test
+
+  # Topic the IoT device (ESP32) publishes RFID scan events to
+  # This service subscribes here to receive card scan notifications
+  default-topic: ttestout
+
+  # Connection timeout in seconds
+  timeout: 100
+
+  # Keepalive interval — ping broker every N seconds to maintain connection
+  keepalive: 100
+
+# MQTT Topic Summary:
+#   ttestout  → IoT device PUBLISHES here (RFID scan events)
+#   ttestin   → IoT device SUBSCRIBES here (receives student pass data)
+#   This service: subscribes to "ttestout", publishes to "ttestin"
